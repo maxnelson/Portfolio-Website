@@ -5,16 +5,18 @@ import baristaCSS from "@modularmoon/barista";
 import Inspect from "vite-plugin-inspect";
 import { visualizer } from "rollup-plugin-visualizer";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
 	publicDir: "public",
 	base: "/",
 	plugins: [
 		react(),
 		Inspect(),
-		visualizer({
-			filename: "./dist/report.html",
-			template: "treemap"
-		}),
+		// `npm run analyze` only. Written outside dist/, which is served publicly.
+		mode === "analyze" &&
+			visualizer({
+				filename: "./bundle-report.html",
+				template: "treemap"
+			}),
 		baristaCSS({
 			include: ["src/**/*.{js,ts,jsx,tsx,html}"],
 			outputFilepath: "src/css/barista.css",
@@ -34,7 +36,8 @@ export default defineConfig({
 		target: "esnext",
 		outDir: "dist",
 		cssCodeSplit: false,
-		sourcemap: true,
+		// Source maps would publish the original source alongside the served bundle.
+		sourcemap: false,
 		minify: "terser",
 		rollupOptions: {
 			output: {
@@ -51,4 +54,4 @@ export default defineConfig({
 			}
 		}
 	}
-});
+}));

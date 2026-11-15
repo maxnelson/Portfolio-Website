@@ -18,3 +18,6 @@ node_modules/
 
 # Local secrets (Firebase Admin credentials for the upload scripts):
 .env
+
+# Bundle-size report from `npm run analyze`:
+bundle-report.html

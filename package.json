@@ -11,6 +11,7 @@
 		"build": "vite build",
 		"start": "node server.js",
 		"preview": "vite preview",
+		"analyze": "vite build --mode analyze",
 		"deploy": "npm run build && gcloud app deploy --project portfolio-website-410901",
 		"uploadResume": "node --env-file=.env -- server/uploadData/uploadResumeData.js",
 		"uploadProjectGridData": "node --env-file=.env -- server/uploadData/uploadProjectGridData.js",
