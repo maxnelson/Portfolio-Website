@@ -3,6 +3,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 import pluginReact from "eslint-plugin-react";
 import { defineConfig } from "eslint/config";
+import { fixupConfigRules } from "@eslint/compat";
 import eslintPluginPrettier from "eslint-plugin-prettier/recommended";
 
 export default defineConfig([
@@ -20,7 +21,11 @@ export default defineConfig([
 	},
 	{ ignores: ["dist/**"] },
 	tseslint.configs.recommended,
-	pluginReact.configs.flat.recommended,
+	// eslint-plugin-react 7.x still calls context APIs that ESLint 10 removed
+	// (e.g. context.getFilename). fixupConfigRules shims them back. Remove this
+	// wrapper and the eslint-plugin-react override in package.json once the
+	// plugin declares ESLint 10 support.
+	fixupConfigRules(pluginReact.configs.flat.recommended),
 	eslintPluginPrettier,
 	{
 		rules: {
