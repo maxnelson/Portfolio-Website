@@ -20,10 +20,6 @@ handlers:
     static_files: dist/robots.txt
     upload: dist/robots.txt
 
-  - url: /sitemap.xml
-    static_files: dist/sitemap.xml
-    upload: dist/sitemap.xml
-
   - url: /
     static_files: dist/index.html
     upload: dist/index.html
