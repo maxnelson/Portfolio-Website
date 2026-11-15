@@ -4,3 +4,6 @@ node_modules
 dist
 keys
 bundle-report.html
+
+# Per-machine Claude Code permissions; never shared
+.claude/settings.local.json
