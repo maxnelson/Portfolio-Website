@@ -7,12 +7,15 @@ import {
 	where
 } from "firebase/firestore";
 import { firestore_database } from "#root/src/utility_functions/config/firebaseConfig.js";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
-export const getPostCategory = (category) => {
+export const usePostCategory = (category) => {
 	return useQuery({
 		queryKey: ["postCategory", { category: category }],
-		queryFn: fetchPostCategory
+		queryFn: fetchPostCategory,
+		// Keep showing the previous category's posts while the next one loads,
+		// so switching categories in the sidebar does not blank the list.
+		placeholderData: keepPreviousData
 	});
 };
 
@@ -30,7 +33,7 @@ const fetchPostCategory = async ({ queryKey }) => {
 	}
 };
 
-export const getPost = (id) => {
+export const usePost = (id) => {
 	return useQuery({
 		queryKey: ["post", { id: id }],
 		queryFn: fetchPost

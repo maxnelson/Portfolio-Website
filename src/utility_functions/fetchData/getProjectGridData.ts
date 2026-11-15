@@ -2,7 +2,7 @@ import { doc, getDoc } from "firebase/firestore";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { firestore_database } from "#root/src/utility_functions/config/firebaseConfig.js";
 
-export const getProjectData = (name) => {
+export const useProjectData = (name) => {
 	return useSuspenseQuery({
 		queryKey: ["projectGridData", { name: name }],
 		queryFn: fetchProjectData
@@ -20,7 +20,7 @@ export const fetchProjectData = async ({ queryKey }) => {
 	}
 };
 
-export const getProjectDescriptionData = (name) => {
+export const useProjectDescriptionData = (name) => {
 	return useSuspenseQuery({
 		queryKey: ["projectGridDescriptionData", { name: name }],
 		queryFn: fetchProjectDescriptionData

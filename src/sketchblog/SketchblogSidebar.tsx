@@ -2,7 +2,7 @@ import { NavLink } from "react-router";
 import { SketchblogSidebarSectionComponent } from "@src/sketchblog/SketchblogSidebarSectionComponent";
 import { ChevronLeftIcon } from "@src/components/icons/ChevronLeftIcon";
 
-export function SketchblogSidebar(props) {
+export function SketchblogSidebar() {
 	return (
 		<>
 			<div className="sketchblog_sidebar">
@@ -12,7 +12,6 @@ export function SketchblogSidebar(props) {
 						<section>
 							<NavLink
 								onClick={() => {
-									props.setCategory("css");
 									window.scrollTo(0, 0);
 								}}
 								className={({ isActive }) =>
@@ -28,7 +27,6 @@ export function SketchblogSidebar(props) {
 						<section>
 							<NavLink
 								onClick={() => {
-									props.setCategory("design");
 									window.scrollTo(0, 0);
 								}}
 								className={({ isActive }) =>
@@ -42,7 +40,6 @@ export function SketchblogSidebar(props) {
 						<section>
 							<NavLink
 								onClick={() => {
-									props.setCategory("schoolwork");
 									window.scrollTo(0, 0);
 								}}
 								className={({ isActive }) =>
@@ -58,7 +55,6 @@ export function SketchblogSidebar(props) {
 						<section>
 							<NavLink
 								onClick={() => {
-									props.setCategory("drawings");
 									window.scrollTo(0, 0);
 								}}
 								className={({ isActive }) =>
@@ -72,7 +68,6 @@ export function SketchblogSidebar(props) {
 						<section>
 							<NavLink
 								onClick={() => {
-									props.setCategory("digital_art");
 									window.scrollTo(0, 0);
 								}}
 								className={({ isActive }) =>
@@ -86,7 +81,6 @@ export function SketchblogSidebar(props) {
 						<section>
 							<NavLink
 								onClick={() => {
-									props.setCategory("mixed_media");
 									window.scrollTo(0, 0);
 								}}
 								className={({ isActive }) =>
@@ -100,7 +94,6 @@ export function SketchblogSidebar(props) {
 						<section>
 							<NavLink
 								onClick={() => {
-									props.setCategory("comics");
 									window.scrollTo(0, 0);
 								}}
 								className={({ isActive }) =>

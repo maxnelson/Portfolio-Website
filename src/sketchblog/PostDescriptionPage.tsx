@@ -1,20 +1,16 @@
 import { useParams } from "react-router";
-import { getPost } from "@src/sketchblog/GetPostCategory";
-import { useState, useEffect } from "react";
+import { usePost } from "@src/sketchblog/GetPostCategory";
 import { SketchblogSidebar } from "@src/sketchblog/SketchblogSidebar";
 import { DocumentData } from "@firebase/firestore";
 import { SketchblogFooter } from "@src/sketchblog/SketchblogFooter";
 
 export function PostDescriptionPage() {
-	const [postObject, setPostObject] = useState<DocumentData | null>(null);
 	const params = useParams();
-	const postDescription = getPost(params.postname);
-	useEffect(() => {
-		if (postDescription.status === "success") {
-			const postObjectData = postDescription.data.data();
-			setPostObject(postObjectData);
-		}
-	}, [postDescription.status]);
+	const postDescription = usePost(params.postname);
+	const postObject: DocumentData | null =
+		postDescription.status === "success"
+			? (postDescription.data.data() ?? null)
+			: null;
 	const policy = window.trustedTypes.defaultPolicy;
 	const html = policy?.createHTML(postObject?.description);
 

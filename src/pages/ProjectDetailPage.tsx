@@ -2,12 +2,12 @@ import { useParams } from "react-router";
 import { LeftSidebar } from "@src/components/LeftSidebar";
 import { Footer } from "@src/components/Footer/Footer";
 import { Suspense } from "react";
-import { getProjectDescriptionData } from "@src/utility_functions/fetchData/getProjectGridData";
+import { useProjectDescriptionData } from "@src/utility_functions/fetchData/getProjectGridData";
 import { ProjectDescription } from "@src/components/ProjectGrid/ProjectDescription";
 
 export function ProjectDetailPage() {
 	const URLParams = useParams();
-	const projectDataQuery = getProjectDescriptionData(URLParams.project);
+	const projectDataQuery = useProjectDescriptionData(URLParams.project);
 	const projectData = projectDataQuery.data;
 	return (
 		<>

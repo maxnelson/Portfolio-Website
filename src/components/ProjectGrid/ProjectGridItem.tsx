@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import { NavLink } from "react-router";
 import { ProjectGridItemSuspense } from "@src/components/ProjectGrid/ProjectGridItemSuspense";
-import { getProjectData } from "@src/utility_functions/fetchData/getProjectGridData";
+import { useProjectData } from "@src/utility_functions/fetchData/getProjectGridData";
 
 export const ProjectGridItem = (props) => {
-	const projectDataQuery = getProjectData(props.name);
+	const projectDataQuery = useProjectData(props.name);
 	const projectData = projectDataQuery.data;
 	return (
 		<>
