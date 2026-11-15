@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { ProjectGridItem } from "@src/components/ProjectGrid/ProjectGridItem";
 import { LeftSidebar } from "@src/components/LeftSidebar";
 import { Footer } from "@src/components/Footer/Footer";
+import homepageProjects from "@src/content/homepageProjects.json";
 /*
 const Footer = lazy(() =>
 	import("@src/components/Footer/Footer").then((module) => ({
@@ -21,14 +22,12 @@ export function HomePage() {
 					</div>
 					<main className="main_section">
 						<div className="project_grid_container">
-							{/* Hidden tile — data preserved in projectGridData.json. Uncomment to restore. */}
-							{/* <ProjectGridItem name="timeline" /> */}
-							<ProjectGridItem name="wastedata" />
-							<ProjectGridItem name="apple" />
-							<ProjectGridItem name="rubrik" />
-							<ProjectGridItem name="cloudera" />
-							<ProjectGridItem name="gifhov" />
-							<ProjectGridItem name="blog" />
+							{/* Tiles (and their sitemap entries) come from homepageProjects.json.
+							    "timeline" is hidden; its data is preserved in projectGridData.json.
+							    Add it back to the list to restore it. */}
+							{homepageProjects.map((name) => (
+								<ProjectGridItem key={name} name={name} />
+							))}
 						</div>
 					</main>
 				</div>
