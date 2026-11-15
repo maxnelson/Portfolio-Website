@@ -79,32 +79,51 @@
 		<div id="root"></div>
 		<script type="module" src="/src/main.tsx"></script>
 
-		<!-- Google Tag Manager -->
-		<script defer async>
-			window.addEventListener("load", function () {
-				const gtmScript = document.createElement("script");
-				gtmScript.src =
-					"https://www.googletagmanager.com/gtm.js?id=GTM-5XVMK64Z";
-				gtmScript.async = true;
-				document.head.appendChild(gtmScript);
-			});
+		<!-- Google Analytics (G-1638H8T4HJ) + Google Tag Manager (GTM-5XVMK64Z).
+		     Only loaded on the production hostnames, so localhost, the
+		     appspot.com URL and local previews never count as visits. -->
+		<script>
+			(function () {
+				var productionHosts = [
+					"maxnelsonwebsite.com",
+					"www.maxnelsonwebsite.com"
+				];
+				if (productionHosts.indexOf(location.hostname) === -1) return;
+
+				// server.js sends a CSP with require-trusted-types-for 'script' on every
+				// route except "/", so script URLs must go through a Trusted Types policy
+				// in browsers that enforce it.
+				var policy = window.trustedTypes
+					? trustedTypes.createPolicy("google-tags", {
+							createScriptURL: function (url) {
+								if (url.indexOf("https://www.googletagmanager.com/") !== 0) {
+									throw new TypeError("Blocked script URL: " + url);
+								}
+								return url;
+							}
+						})
+					: null;
+				function loadScript(url) {
+					var script = document.createElement("script");
+					script.async = true;
+					script.src = policy ? policy.createScriptURL(url) : url;
+					document.head.appendChild(script);
+				}
+
+				window.dataLayer = window.dataLayer || [];
+				function gtag() {
+					window.dataLayer.push(arguments);
+				}
+				window.gtag = gtag;
+				gtag("js", new Date());
+				gtag("config", "G-1638H8T4HJ");
+				loadScript("https://www.googletagmanager.com/gtag/js?id=G-1638H8T4HJ");
+
+				window.addEventListener("load", function () {
+					loadScript("https://www.googletagmanager.com/gtm.js?id=GTM-5XVMK64Z");
+				});
+			})();
 		</script>
-		<!-- End Google Tag Manager -->
-		<!-- Google Analytics -->
-		<script
-			defer
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-1638H8T4HJ"
-		></script>
-		<script defer async>
-			window.dataLayer = window.dataLayer || [];
-			function gtag() {
-				dataLayer.push(arguments);
-			}
-			gtag("js", new Date());
-			gtag("config", "G-1638H8T4HJ");
-		</script>
-		<!-- End Google Analytics -->
 		<!-- Google Tag Manager (noscript) -->
 		<noscript
 			><iframe
