@@ -41,14 +41,7 @@ scripts use this key; the live site does not, so a mistake here cannot take the 
    rm ~/portfolio-admin-key.json
    ```
 
-## 2. Enable the react-hooks and react-refresh lint rules
-
-Both plugins are installed but not wired into `eslint.config.js`, so neither has run since the
-flat-config migration. Enabling them surfaces 20 findings (4 hooks disguised as `get…` functions,
-5 effect/state issues in the sketchblog pages, 11 JSX-in-try/catch in `SinglePageResume.tsx`).
-Started as its own session on 2026-11-15.
-
-## 3. Google Analytics hygiene
+## 2. Google Analytics hygiene
 
 - Check whether Tag Manager container `GTM-5XVMK64Z` also fires a GA4 tag for `G-1638H8T4HJ`
   (if so, every page view is counted twice).
@@ -56,7 +49,7 @@ Started as its own session on 2026-11-15.
   internal traffic (add the IP, IPv4 and IPv6 if both exist), then Admin → Data filters → set
   *Internal Traffic* from Testing to Active. Not retroactive; re-check if the home IP changes.
 
-## 4. Dependency workarounds to remove later
+## 3. Dependency workarounds to remove later
 
 - `@eslint/compat` wrapper and the `eslint-plugin-react` → `eslint` override in `package.json`:
   remove once `eslint-plugin-react` declares ESLint 10 support.
